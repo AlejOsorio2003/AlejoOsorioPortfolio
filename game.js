@@ -189,7 +189,7 @@ function checkCollision(player, obstacle) {
 function drawScore() {
   ctx.fillStyle = '#9CDCFE';
   // Tamaño base más grande en pantallas pequeñas
-  const fontSize = scale < 0.6 ? 30 : 20;
+  const fontSize = scale < 0.6 ? 24 : 20;
   ctx.font = `${getScaled(fontSize)}px "Russo One", sans-serif`;
   ctx.fillText(`Puntos: ${score}`, getScaled(10), getScaled(30));
   ctx.fillText(`Velocidad: ${gameSpeed.toFixed(1)}x`, getScaled(10), getScaled(60));
@@ -198,22 +198,36 @@ function drawScore() {
 // Dibujar mensaje de inicio
 function drawStartMessage() {
   ctx.fillStyle = '#9CDCFE';
-  ctx.font = `${getScaled(28)}px "Russo One", sans-serif`;
+  const fontSize = scale < 0.6 ? 24 : 28;
+  ctx.font = `${getScaled(fontSize)}px "Russo One", sans-serif`;
   ctx.textAlign = 'center';
-  ctx.fillText('Presiona ESPACIO para comenzar', canvas.width / 2, canvas.height / 2);
+  
+  // Detectar si es dispositivo táctil
+  const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+  const message = isTouchDevice ? 'TOQUE la pantalla para comenzar' : 'Presiona ESPACIO para comenzar';
+  
+  ctx.fillText(message, canvas.width / 2, canvas.height / 2);
   ctx.textAlign = 'left';
 }
 
 // Dibujar mensaje de game over
 function drawGameOver() {
   ctx.fillStyle = '#E14662';
-  ctx.font = `${getScaled(36)}px "Russo One", sans-serif`;
+  const titleSize = scale < 0.6 ? 32 : 36;
+  ctx.font = `${getScaled(titleSize)}px "Russo One", sans-serif`;
   ctx.textAlign = 'center';
   ctx.fillText('GAME OVER', canvas.width / 2, canvas.height / 2 - getScaled(20));
+  
   ctx.fillStyle = '#9CDCFE';
-  ctx.font = `${getScaled(20)}px "Saira", sans-serif`;
+  const textSize = scale < 0.6 ? 18 : 20;
+  ctx.font = `${getScaled(textSize)}px "Saira", sans-serif`;
   ctx.fillText(`Puntuación final: ${score}`, canvas.width / 2, canvas.height / 2 + getScaled(20));
-  ctx.fillText('Presiona ESPACIO para reintentar', canvas.width / 2, canvas.height / 2 + getScaled(50));
+  
+  // Detectar si es dispositivo táctil
+  const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+  const message = isTouchDevice ? 'TOQUE la pantalla para reintentar' : 'Presiona ESPACIO para reintentar';
+  
+  ctx.fillText(message, canvas.width / 2, canvas.height / 2 + getScaled(50));
   ctx.textAlign = 'left';
 }
 
