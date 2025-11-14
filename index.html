@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alejo Osorio | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Saira&family=Alata&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- 🎨 Menú lateral -->
+  <aside class="side-menu" id="sideMenu">
+    <div class="side-menu-header">
+      <h3>Info del Proyecto</h3>
+      <button class="close-menu" id="closeMenu">✕</button>
+    </div>
+    <div class="side-menu-content">
+      <div class="info-section">
+        <h4>Tipografía</h4>
+        <ul>
+          <li>Russo One</li>
+          <li>Saira</li>
+          <li>Alata</li>
+        </ul>
+      </div>
+
+      <div class="info-section">
+        <h4>Tecnologías Usadas</h4>
+        <div class="tech-icons">
+          <div class="tech-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5"
+              title="HTML5">
+            <span>HTML</span>
+          </div>
+          <div class="tech-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3"
+              title="CSS3">
+            <span>CSS</span>
+          </div>
+          <div class="tech-item">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+              alt="JavaScript" title="JavaScript">
+            <span>JavaScript</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h4>Paleta Cromática</h4>
+        <div class="color-grid">
+          <div class="color-item">
+            <div class="color-box" style="background-color: #91FF86;"></div>
+            <span>#91FF86</span>
+          </div>
+          <div class="color-item">
+            <div class="color-box" style="background-color: #4C81ED;"></div>
+            <span>#4C81ED</span>
+          </div>
+          <div class="color-item">
+            <div class="color-box" style="background-color: #E1B74F;"></div>
+            <span>#E1B74F</span>
+          </div>
+          <div class="color-item">
+            <div class="color-box" style="background-color: #E14662;"></div>
+            <span>#E14662</span>
+          </div>
+          <div class="color-item">
+            <div class="color-box" style="background-color: #845FED;"></div>
+            <span>#845FED</span>
+          </div>
+          <div class="color-item">
+            <div class="color-box" style="background-color: #91D1F9;"></div>
+            <span>#91D1F9</span>
+          </div>
+          <div class="color-item">
+            <div class="color-box" style="background-color: #FFFFFF;"></div>
+            <span>#FFFFFF</span>
+          </div>
+          <div class="color-item">
+            <div class="color-box" style="background-color: #726F6F;"></div>
+            <span>#726F6F</span>
+          </div>
+          <div class="color-item">
+            <div class="color-box" style="background-color: #222222;"></div>
+            <span>#222222</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 🔝 Barra de navegación -->
+  <header class="navbar">
+    <div class="navbar-content">
+      <div class="nav-left">
+        <button class="menu-btn" id="menuBtn">
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+
+      <nav class="nav-center">
+        <ul class="nav-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#juego">Juego</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <a href="https://github.com/AlejOsorio2003" target="_blank" aria-label="GitHub">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+            </path>
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/alejosorio2003/" target="_blank" aria-label="Instagram">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="https://x.com/AlejOsorio2003" target="_blank" aria-label="Twitter">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
+            <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
+          </svg>
+        </a>
+        <a href="#" aria-label="LinkedIn" class="disabled">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+        </a>
+      </div>
+  </header>
+
+  <!-- 🧑‍💻 Sección 1: Bienvenida -->
+  <section id="inicio" class="hero-section">
+    <div class="hero-content">
+      <h1>Soy Alejo Osorio,</h1>
+      <h2>desarrollador de Software</h2>
+    </div>
+  </section>
+
+  <!-- 📄 Sección 2: Sobre mí -->
+  <section id="sobre-mi" class="section">
+    <div class="code-window">
+      <div class="window-bar">
+        <span class="window-title">sobre-mi.jsonc</span>
+        <div class="window-buttons">
+          <button class="win-btn minimize">─</button>
+          <button class="win-btn maximize">□</button>
+          <button class="win-btn close">✕</button>
+        </div>
+      </div>
+      <div class="window-content">
+        <p class="code-line">
+          <span class="line-number">1</span>
+          <span class="comment">// Técnico en desarrollo de software</span>
+        </p>
+        <p class="code-line">
+          <span class="line-number">2</span>
+          <span class="text-normal">{</span>
+        </p>
+        <p class="code-line">
+          <span class="line-number">3</span>
+          <span class="text-normal"> </span><span class="property">"nombre"</span><span class="text-normal">:
+          </span><span class="string">"Alejo Osorio"</span><span class="text-normal">,</span>
+        </p>
+        <p class="code-line">
+          <span class="line-number">4</span>
+          <span class="text-normal"> </span><span class="property">"rol"</span><span class="text-normal">: </span><span
+            class="string">"Fullstack Developer"</span><span class="text-normal">,</span>
+        </p>
+        <p class="code-line">
+          <span class="line-number">5</span>
+          <span class="text-normal"> </span><span class="property">"formacion"</span><span class="text-normal">:
+          </span><span class="string">"Universidad Tecnológica Nacional"</span><span class="text-normal">,</span>
+        </p>
+        <p class="code-line">
+          <span class="line-number">6</span>
+          <span class="text-normal"> </span><span class="comment">// Stack tecnológico</span>
+        </p>
+        <p class="code-line">
+          <span class="line-number">7</span>
+          <span class="text-normal"> </span><span class="property">"especialidades"</span><span class="text-normal">:
+            [</span>
+        </p>
+        <p class="code-line">
+          <span class="line-number">8</span>
+          <span class="text-normal"> </span><span class="string">"Java"</span><span class="text-normal">, </span><span
+            class="string">"MongoDB"</span><span class="text-normal">, </span><span class="string">"HTML"</span><span
+            class="text-normal">, </span><span class="string">"CSS"</span><span class="text-normal">, </span><span
+            class="string">"JavaScript"</span>
+        </p>
+        <p class="code-line">
+          <span class="line-number">9</span>
+          <span class="text-normal"> ],</span>
+        </p>
+        <p class="code-line">
+          <span class="line-number">10</span>
+          <span class="text-normal"> </span><span class="comment">// Filosofía de desarrollo</span>
+        </p>
+        <p class="code-line">
+          <span class="line-number">11</span>
+          <span class="text-normal"> </span><span class="property">"enfoque"</span><span class="text-normal">:
+            [</span><span class="string">"eficiencia"</span><span class="text-normal">, </span><span
+            class="string">"claridad"</span><span class="text-normal">, </span><span class="string">"UX"</span><span
+            class="text-normal">]</span>
+        </p>
+        <p class="code-line">
+          <span class="line-number">12</span>
+          <span class="text-normal">}</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🧰 Sección 3: Proyectos -->
+  <section id="proyectos" class="section">
+    <h2 class="section-title">Proyectos</h2>
+    <div class="projects-container">
+      <div class="code-window project-window">
+        <div class="window-bar">
+          <span class="window-title">proyecto-1</span>
+          <div class="window-buttons">
+            <button class="win-btn minimize">─</button>
+            <button class="win-btn maximize">□</button>
+            <button class="win-btn close">✕</button>
+          </div>
+        </div>
+        <div class="window-content project-content">
+          <div class="project-info">
+            <div class="project-header">
+              <a href="https://www.roblox.com/games/17692026426/HTD-Project" target="_blank" class="project-link">
+                <h3>HTD Project<span class="project-arrow">↗</span></h3>
+              </a>
+              <span class="project-status">(Proyecto sin terminar)</span>
+            </div>
+            <p class="project-description">Experiencia Tower Defense de Roblox desarrollada con Roblox Studio y RBX.Lua.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-window project-window">
+        <div class="window-bar">
+          <span class="window-title">proyecto-2</span>
+          <div class="window-buttons">
+            <button class="win-btn minimize">─</button>
+            <button class="win-btn maximize">□</button>
+            <button class="win-btn close">✕</button>
+          </div>
+        </div>
+        <div class="window-content project-content">
+          <div class="project-info">
+            <div class="project-header">
+              <a href="#" target="_blank" class="project-link">
+                <h3>SatireCore Project<span class="project-arrow">↗</span></h3>
+              </a>
+            </div>
+            <p class="project-description">Descripción de tu segundo proyecto aquí.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🎮 Sección 4: Juego -->
+  <section id="juego" class="section">
+    <h2 class="section-title">Juego</h2>
+    <div class="code-window game-window">
+      <div class="window-bar">
+        <span class="window-title">juego.exe</span>
+        <div class="window-buttons">
+          <button class="win-btn minimize">─</button>
+          <button class="win-btn maximize">□</button>
+          <button class="win-btn close">✕</button>
+        </div>
+      </div>
+      <div class="window-content game-content">
+        <canvas id="gameCanvas"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 📬 Sección 5: Contacto -->
+  <section id="contacto" class="section">
+    <div class="code-window">
+      <div class="window-bar">
+        <span class="window-title">contacto</span>
+        <div class="window-buttons">
+          <button class="win-btn minimize">─</button>
+          <button class="win-btn maximize">□</button>
+          <button class="win-btn close">✕</button>
+        </div>
+      </div>
+      <div class="window-content">
+        <ul class="contact-list">
+          <li>
+            <span class="line-number">1</span>
+            <a href="#" class="contact-link disabled">linkedin ↗</a>
+          </li>
+          <li>
+            <span class="line-number">2</span>
+            <a href="https://www.instagram.com/alejosorio2003/" target="_blank" class="contact-link">instagram ↗</a>
+          </li>
+          <li>
+            <span class="line-number">3</span>
+            <a href="https://x.com/AlejOsorio2003" target="_blank" class="contact-link">x (twitter) ↗</a>
+          </li>
+          <li>
+            <span class="line-number">4</span>
+            <a href="https://github.com/AlejOsorio2003" target="_blank" class="contact-link">github ↗</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🧾 Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-left">
+        <a href="https://github.com/AlejOsorio2003" target="_blank" aria-label="GitHub">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+            </path>
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/alejosorio2003/" target="_blank" aria-label="Instagram">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="https://x.com/AlejOsorio2003" target="_blank" aria-label="Twitter">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
+            <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
+          </svg>
+        </a>
+        <a href="#" aria-label="LinkedIn" class="disabled">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+        </a>
+      </div>
+      <div class="footer-center">
+        <p>Diseñado por Alejo Osorio</p>
+        <p>© Alejo Osorio 2025</p>
+      </div>
+      <div class="footer-right">
+        <a href="mailto:alejosorio2112@gmail.com" class="email-icon" aria-label="Email">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="backgroundScroll.js"></script>
+  <script src="game.js"></script>
+
+</body>
+
+</html>
