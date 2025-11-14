@@ -646,6 +646,23 @@ body::after {
   }
 }
 
+/* Responsive del juego */
+@media (max-width: 900px) {
+  .game-window {
+    max-width: 100%;
+  }
+
+  .game-content {
+    padding: 10px;
+  }
+
+  #gameCanvas {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+}
+
 @media (max-width: 768px) {
   .navbar {
     padding: 0 20px;

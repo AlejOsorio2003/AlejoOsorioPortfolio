@@ -2,9 +2,30 @@
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 
-// Configuración del canvas
-canvas.width = 800;
-canvas.height = 300;
+// Variables de escala para responsive
+let scale = 1;
+const baseWidth = 800;
+const baseHeight = 300;
+
+// Hacer el canvas responsive
+function resizeCanvas() {
+  const container = canvas.parentElement;
+  const containerWidth = container.clientWidth - 40; // Restar padding
+  
+  if (containerWidth < baseWidth) {
+    scale = containerWidth / baseWidth;
+    canvas.width = containerWidth;
+    canvas.height = baseHeight * scale;
+  } else {
+    scale = 1;
+    canvas.width = baseWidth;
+    canvas.height = baseHeight;
+  }
+}
+
+// Llamar al resize al cargar y cuando cambie el tamaño
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
 
 // Esperar a que las fuentes se carguen
 document.fonts.ready.then(() => {
@@ -17,6 +38,11 @@ let score = 0;
 let gameSpeed = 6;
 let gravity = 0.6;
 
+// Posiciones escaladas
+function getScaled(value) {
+  return value * scale;
+}
+
 // Jugador
 const player = {
   x: 50,
@@ -28,23 +54,23 @@ const player = {
   jumpPower: -12,
   
   draw() {
-    // Guardar estado del contexto
     ctx.save();
-    // Sombra luminosa verde
-    ctx.shadowBlur = 15;
+    ctx.shadowBlur = getScaled(15);
     ctx.shadowColor = '#91FF86';
     ctx.fillStyle = '#91FF86';
-    ctx.fillRect(this.x, this.y, this.width, this.height);
-    // Restaurar estado
+    ctx.fillRect(
+      getScaled(this.x), 
+      getScaled(this.y), 
+      getScaled(this.width), 
+      getScaled(this.height)
+    );
     ctx.restore();
   },
   
   update() {
-    // Aplicar gravedad
     this.velocityY += gravity;
     this.y += this.velocityY;
     
-    // Limitar al suelo
     if (this.y >= 200) {
       this.y = 200;
       this.velocityY = 0;
@@ -67,9 +93,8 @@ function createObstacle() {
   const rand = Math.random();
   
   if (rand < 0.4) {
-    // Obstáculo normal en el suelo (40% probabilidad) - AMARILLO
     obstacles.push({
-      x: canvas.width,
+      x: baseWidth,
       y: 200,
       width: 20,
       height: 40,
@@ -77,10 +102,15 @@ function createObstacle() {
       
       draw() {
         ctx.save();
-        ctx.shadowBlur = 15;
+        ctx.shadowBlur = getScaled(15);
         ctx.shadowColor = '#E1B74F';
         ctx.fillStyle = '#E1B74F';
-        ctx.fillRect(this.x, this.y, this.width, this.height);
+        ctx.fillRect(
+          getScaled(this.x), 
+          getScaled(this.y), 
+          getScaled(this.width), 
+          getScaled(this.height)
+        );
         ctx.restore();
       },
       
@@ -89,9 +119,8 @@ function createObstacle() {
       }
     });
   } else if (rand < 0.7) {
-    // Obstáculo flotante (hay que pasar por debajo) (30% probabilidad) - MORADO
     obstacles.push({
-      x: canvas.width,
+      x: baseWidth,
       y: 100,
       width: 20,
       height: 50,
@@ -99,10 +128,15 @@ function createObstacle() {
       
       draw() {
         ctx.save();
-        ctx.shadowBlur = 15;
+        ctx.shadowBlur = getScaled(15);
         ctx.shadowColor = '#845FED';
         ctx.fillStyle = '#845FED';
-        ctx.fillRect(this.x, this.y, this.width, this.height);
+        ctx.fillRect(
+          getScaled(this.x), 
+          getScaled(this.y), 
+          getScaled(this.width), 
+          getScaled(this.height)
+        );
         ctx.restore();
       },
       
@@ -111,14 +145,12 @@ function createObstacle() {
       }
     });
   } else {
-    // Obstáculo ancho (hay que saltar preciso) (30% probabilidad) - ROJO
-    // El ancho aumenta con la velocidad del juego
-    const baseWidth = 80;
-    const widthIncrease = (gameSpeed - 6) * 3; // +3 pixeles por cada punto de velocidad
-    const finalWidth = Math.min(baseWidth + widthIncrease, 150); // Máximo 150 pixeles
+    const baseWidthObstacle = 80;
+    const widthIncrease = (gameSpeed - 6) * 3;
+    const finalWidth = Math.min(baseWidthObstacle + widthIncrease, 150);
     
     obstacles.push({
-      x: canvas.width,
+      x: baseWidth,
       y: 200,
       width: finalWidth,
       height: 40,
@@ -126,10 +158,15 @@ function createObstacle() {
       
       draw() {
         ctx.save();
-        ctx.shadowBlur = 15;
+        ctx.shadowBlur = getScaled(15);
         ctx.shadowColor = '#E14662';
         ctx.fillStyle = '#E14662';
-        ctx.fillRect(this.x, this.y, this.width, this.height);
+        ctx.fillRect(
+          getScaled(this.x), 
+          getScaled(this.y), 
+          getScaled(this.width), 
+          getScaled(this.height)
+        );
         ctx.restore();
       },
       
@@ -151,15 +188,17 @@ function checkCollision(player, obstacle) {
 // Dibujar puntuación y velocidad
 function drawScore() {
   ctx.fillStyle = '#9CDCFE';
-  ctx.font = '20px "Russo One", sans-serif';
-  ctx.fillText(`Puntos: ${score}`, 10, 30);
-  ctx.fillText(`Velocidad: ${gameSpeed.toFixed(1)}x`, 10, 55);
+  // Tamaño base más grande en pantallas pequeñas
+  const fontSize = scale < 0.6 ? 30 : 20;
+  ctx.font = `${getScaled(fontSize)}px "Russo One", sans-serif`;
+  ctx.fillText(`Puntos: ${score}`, getScaled(10), getScaled(30));
+  ctx.fillText(`Velocidad: ${gameSpeed.toFixed(1)}x`, getScaled(10), getScaled(60));
 }
 
 // Dibujar mensaje de inicio
 function drawStartMessage() {
   ctx.fillStyle = '#9CDCFE';
-  ctx.font = '28px "Russo One", sans-serif';
+  ctx.font = `${getScaled(28)}px "Russo One", sans-serif`;
   ctx.textAlign = 'center';
   ctx.fillText('Presiona ESPACIO para comenzar', canvas.width / 2, canvas.height / 2);
   ctx.textAlign = 'left';
@@ -168,13 +207,13 @@ function drawStartMessage() {
 // Dibujar mensaje de game over
 function drawGameOver() {
   ctx.fillStyle = '#E14662';
-  ctx.font = '36px "Russo One", sans-serif';
+  ctx.font = `${getScaled(36)}px "Russo One", sans-serif`;
   ctx.textAlign = 'center';
-  ctx.fillText('GAME OVER', canvas.width / 2, canvas.height / 2 - 20);
+  ctx.fillText('GAME OVER', canvas.width / 2, canvas.height / 2 - getScaled(20));
   ctx.fillStyle = '#9CDCFE';
-  ctx.font = '20px "Saira", sans-serif';
-  ctx.fillText(`Puntuación final: ${score}`, canvas.width / 2, canvas.height / 2 + 20);
-  ctx.fillText('Presiona ESPACIO para reintentar', canvas.width / 2, canvas.height / 2 + 50);
+  ctx.font = `${getScaled(20)}px "Saira", sans-serif`;
+  ctx.fillText(`Puntuación final: ${score}`, canvas.width / 2, canvas.height / 2 + getScaled(20));
+  ctx.fillText('Presiona ESPACIO para reintentar', canvas.width / 2, canvas.height / 2 + getScaled(50));
   ctx.textAlign = 'left';
 }
 
@@ -201,10 +240,10 @@ function gameLoop() {
   
   // Dibujar línea del suelo
   ctx.strokeStyle = '#444';
-  ctx.lineWidth = 2;
+  ctx.lineWidth = getScaled(2);
   ctx.beginPath();
-  ctx.moveTo(0, 230);
-  ctx.lineTo(canvas.width, 230);
+  ctx.moveTo(0, getScaled(230));
+  ctx.lineTo(canvas.width, getScaled(230));
   ctx.stroke();
   
   if (!isGameRunning) {
@@ -216,7 +255,7 @@ function gameLoop() {
   player.update();
   player.draw();
   
-  // Crear obstáculos cada cierto tiempo (más frecuente a mayor velocidad)
+  // Crear obstáculos cada cierto tiempo
   frameCount++;
   const obstacleFrequency = Math.max(60, 120 - (gameSpeed * 5));
   if (frameCount - lastObstacleTime > obstacleFrequency) {
@@ -262,18 +301,15 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     
     if (!isGameRunning && score === 0) {
-      // Primer inicio
       resetGame();
       gameLoop();
     } else if (!isGameRunning && score > 0) {
-      // Reintentar después de game over
       resetGame();
       frameCount = 0;
       lastObstacleTime = 0;
       lastSpeedIncrease = 0;
       gameLoop();
     } else {
-      // Saltar durante el juego
       player.jump();
     }
   }
