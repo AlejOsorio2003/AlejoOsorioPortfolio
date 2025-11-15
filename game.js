@@ -27,11 +27,6 @@ function resizeCanvas() {
 window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
 
-// Esperar a que las fuentes se carguen
-document.fonts.ready.then(() => {
-  console.log('Fuentes cargadas');
-});
-
 // Variables del juego
 let isGameRunning = false;
 let score = 0;
@@ -204,7 +199,7 @@ function drawStartMessage() {
   
   // Detectar si es dispositivo táctil
   const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-  const message = isTouchDevice ? 'TOQUE la pantalla para comenzar' : 'Presiona ESPACIO para comenzar';
+  const message = isTouchDevice ? 'Toque la pantalla para comenzar' : 'Presiona ESPACIO para comenzar';
   
   ctx.fillText(message, canvas.width / 2, canvas.height / 2);
   ctx.textAlign = 'left';
@@ -225,7 +220,7 @@ function drawGameOver() {
   
   // Detectar si es dispositivo táctil
   const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-  const message = isTouchDevice ? 'TOQUE la pantalla para reintentar' : 'Presiona ESPACIO para reintentar';
+  const message = isTouchDevice ? 'Toque la pantalla para reintentar' : 'Presiona ESPACIO para reintentar';
   
   ctx.fillText(message, canvas.width / 2, canvas.height / 2 + getScaled(50));
   ctx.textAlign = 'left';
@@ -345,5 +340,10 @@ canvas.addEventListener('click', () => {
   }
 });
 
-// Iniciar el juego mostrando la pantalla de inicio
-gameLoop();
+// Iniciar el juego cuando las fuentes estén listas
+window.addEventListener('load', () => {
+  document.fonts.ready.then(() => {
+    console.log('Fuentes cargadas, iniciando juego');
+    gameLoop();
+  });
+});

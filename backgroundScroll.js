@@ -1,3 +1,40 @@
+// 🎯 Smooth scroll para la rueda del mouse
+let isScrolling = false;
+let scrollTarget = window.scrollY;
+
+function smoothScroll() {
+  if (isScrolling) {
+    const diff = scrollTarget - window.scrollY;
+    const delta = diff * 0.1; // Factor de suavizado (0.1 = 10% por frame)
+    
+    if (Math.abs(diff) > 0.5) {
+      window.scrollTo(0, window.scrollY + delta);
+      requestAnimationFrame(smoothScroll);
+    } else {
+      window.scrollTo(0, scrollTarget);
+      isScrolling = false;
+    }
+  }
+}
+
+// Interceptar la rueda del mouse
+window.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  
+  // Ajustar el target de scroll
+  scrollTarget += e.deltaY;
+  
+  // Limitar el scroll a los límites de la página
+  const maxScroll = document.body.scrollHeight - window.innerHeight;
+  scrollTarget = Math.max(0, Math.min(scrollTarget, maxScroll));
+  
+  // Iniciar animación si no está corriendo
+  if (!isScrolling) {
+    isScrolling = true;
+    smoothScroll();
+  }
+}, { passive: false });
+
 const root = document.documentElement;
 
 const backgrounds = [
